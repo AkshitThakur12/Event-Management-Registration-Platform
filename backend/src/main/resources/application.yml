@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: event-platform-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/railyatri
+    username: postgres
+    password: akshit22
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  upload-dir: ${UPLOAD_DIR:uploads}
+  jwt:
+    secret: ${JWT_SECRET:change-me-to-a-very-long-secure-random-secret-key-at-least-32-bytes}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
