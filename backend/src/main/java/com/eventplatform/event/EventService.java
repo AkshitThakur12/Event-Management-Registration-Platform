@@ -54,7 +54,7 @@ public class EventService {
         e.setRegStartAt(r.regStartAt()); e.setRegEndAt(r.regEndAt());
         e.setPageConfig(r.pageConfig() == null ? EventDefaultsFactory.createDefaultPageConfig(r.title(), r.description(), r.venueDetails()) : r.pageConfig());
         e.setFormSchema(r.formSchema() == null ? EventDefaultsFactory.createDefaultFormSchema() : r.formSchema());
-        if (r.ticketCategories() != null) { e.getTicketCategories().clear(); r.ticketCategories().forEach(c -> { TicketCategory t = new TicketCategory(); t.setName(c.name()); t.setDescription(c.description()); t.setTotalQuantity(c.totalQuantity()); t.setBookedCount(0); e.addTicketCategory(t); }); }
+        if (r.ticketCategories() != null) { e.getTicketCategories().clear(); r.ticketCategories().forEach(c -> { TicketCategory t = new TicketCategory(); t.setName(c.name()); t.setDescription(c.description()); t.setTotalQuantity(c.totalQuantity()); t.setPrice(c.price()); t.setBookedCount(0); e.addTicketCategory(t); }); }
     }
     @Transactional(readOnly = true) public List<Event> list(UUID orgId) { return events.findAllByOrganizationIdOrderByCreatedAtDesc(orgId); }
     @Transactional(readOnly = true) public Event detail(UUID id, UUID orgId) { return owned(id, orgId); }
@@ -75,9 +75,12 @@ public class EventService {
         if (e.getStatus() != EventStatus.PUBLISHED && e.getStatus() != EventStatus.CLOSED) throw new ResourceNotFoundException("Event not found");
         OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC); int booked = e.getTicketCategories().stream().mapToInt(TicketCategory::getBookedCount).sum();
         boolean open = e.getStatus() == EventStatus.PUBLISHED && (e.getMaxCapacity() == null || booked < e.getMaxCapacity()) && e.getTicketCategories().stream().anyMatch(t -> t.getBookedCount() < t.getTotalQuantity()) && (e.getRegStartAt() == null || !now.isBefore(e.getRegStartAt())) && (e.getRegEndAt() == null || !now.isAfter(e.getRegEndAt()));
-        List<Map<String, Object>> cats = e.getTicketCategories().stream().map(t -> Map.<String, Object>of("id", t.getId(), "name", t.getName(), "description", t.getDescription() == null ? "" : t.getDescription(), "totalQuantity", t.getTotalQuantity(), "bookedCount", t.getBookedCount(), "remainingSeats", Math.max(0, t.getTotalQuantity() - t.getBookedCount()))).toList();
+        List<Map<String, Object>> cats = e.getTicketCategories().stream().map(t -> Map.<String, Object>of("id", t.getId(), "name", t.getName(), "description", t.getDescription() == null ? "" : t.getDescription(), "totalQuantity", t.getTotalQuantity(), "bookedCount", t.getBookedCount(), "remainingSeats", Math.max(0, t.getTotalQuantity() - t.getBookedCount()), "price", t.getPrice())).toList();
         return new PublicEventResponse(EventDetailResponse.from(e), open, cats);
     }
+
+    @Transactional(readOnly = true)
+    public List<Event> publishedEvents() { return events.findAllByStatus(EventStatus.PUBLISHED); }
 
     @Transactional
     public RegistrationResponse register(String slug, RegistrationRequest request) {

@@ -11,6 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import java.util.UUID;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "ticket_categories")
@@ -35,6 +36,9 @@ public class TicketCategory {
 
     @Column(name = "booked_count", nullable = false)
     private Integer bookedCount = 0;
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal price = BigDecimal.ZERO;
 
     @Version
     @Column(nullable = false)
@@ -95,4 +99,7 @@ public class TicketCategory {
     public void setVersion(Long version) {
         this.version = version;
     }
+
+    public BigDecimal getPrice() { return price; }
+    public void setPrice(BigDecimal price) { this.price = price == null ? BigDecimal.ZERO : price; }
 }

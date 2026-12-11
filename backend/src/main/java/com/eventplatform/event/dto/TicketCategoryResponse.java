@@ -2,6 +2,7 @@ package com.eventplatform.event.dto;
 
 import com.eventplatform.event.TicketCategory;
 import java.util.UUID;
+import java.math.BigDecimal;
 
 public record TicketCategoryResponse(
         UUID id,
@@ -9,7 +10,8 @@ public record TicketCategoryResponse(
         String description,
         Integer totalQuantity,
         Integer bookedCount,
-        Integer availableQuantity
+        Integer availableQuantity,
+        BigDecimal price
 ) {
     public static TicketCategoryResponse from(TicketCategory tc) {
         int total = tc.getTotalQuantity() != null ? tc.getTotalQuantity() : 0;
@@ -20,7 +22,8 @@ public record TicketCategoryResponse(
                 tc.getDescription(),
                 total,
                 booked,
-                Math.max(0, total - booked)
+                Math.max(0, total - booked),
+                tc.getPrice()
         );
     }
 }

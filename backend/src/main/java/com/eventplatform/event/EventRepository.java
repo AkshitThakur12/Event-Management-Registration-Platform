@@ -19,6 +19,9 @@ public interface EventRepository extends JpaRepository<Event, UUID> {
     @EntityGraph(attributePaths = {"ticketCategories", "organization"})
     Optional<Event> findWithDetailsBySlug(String slug);
 
+    @EntityGraph(attributePaths = {"ticketCategories", "organization"})
+    List<Event> findAllByStatus(EventStatus status);
+
     long countByOrganizationId(UUID organizationId);
 
     long countByOrganizationIdAndStatus(UUID organizationId, EventStatus status);

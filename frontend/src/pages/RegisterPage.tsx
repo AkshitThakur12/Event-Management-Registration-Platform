@@ -118,6 +118,17 @@ export function RegisterPage() {
           </p>
         </div>
 
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Link to="/register" className="rounded-lg border-2 border-primary bg-primary/5 p-4 shadow-sm">
+            <p className="font-semibold text-primary">I am an Organizer</p>
+            <p className="mt-1 text-xs text-muted-foreground">Create events, tickets, landing pages, and manage attendees.</p>
+          </Link>
+          <Link to="/visitor" className="rounded-lg border bg-white p-4 shadow-sm transition-colors hover:border-primary">
+            <p className="font-semibold">I am a Visitor</p>
+            <p className="mt-1 text-xs text-muted-foreground">Find an event using its shared link and register without an account.</p>
+          </Link>
+        </div>
+
         <Card className="shadow-md">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">

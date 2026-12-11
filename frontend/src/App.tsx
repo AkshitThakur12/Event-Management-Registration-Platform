@@ -7,6 +7,7 @@ import { RegisterPage } from "@/pages/RegisterPage";
 import { EventEditorPage } from "@/pages/EventEditorPage";
 import { ManageEventPage } from "@/pages/ManageEventPage";
 import { PublicEventPage } from "@/pages/PublicEventPage";
+import { VisitorPage } from "@/pages/VisitorPage";
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
           </Route>
 
           <Route path="/event/:slug" element={<PublicEventPage />} />
+          <Route path="/visitor" element={<VisitorPage />} />
 
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
